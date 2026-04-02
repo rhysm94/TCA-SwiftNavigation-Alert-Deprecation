@@ -42,19 +42,7 @@ struct Feature {
     Reduce { state, action in
       switch action {
       case .didTapPresentAlert:
-        state.destination = .alert(
-          AlertState {
-            TextState("Tap OK!")
-          } actions: {
-            ButtonState(action: .send(.ok)) {
-              TextState("OK")
-            }
-
-            ButtonState(role: .destructive, action: .send(.reset)) {
-              TextState("Reset")
-            }
-          }
-        )
+        state.destination = .alert(.alert)
         return .none
 
       case .destination(.presented(.alert(.ok))):
@@ -74,6 +62,20 @@ struct Feature {
 }
 
 extension Feature.Destination.State: Equatable {}
+
+extension AlertState<Feature.Destination.Alert> {
+  static let alert = AlertState {
+    TextState("Tap OK!")
+  } actions: {
+    ButtonState(action: .send(.ok)) {
+      TextState("OK")
+    }
+
+    ButtonState(role: .destructive, action: .send(.reset)) {
+      TextState("Reset")
+    }
+  }
+}
 
 struct ContentView: View {
   @Bindable var store: StoreOf<Feature>
