@@ -10,17 +10,6 @@ import SwiftUI
 
 @Reducer
 struct Feature {
-  @ObservableState
-  struct State {
-    var okTapped = false
-    @Presents var destination: Destination.State?
-  }
-
-  enum Action {
-    case didTapPresentAlert
-    case destination(PresentationAction<Destination.Action>)
-  }
-
   @Reducer
   enum Destination {
     @ReducerCaseIgnored
@@ -36,6 +25,17 @@ struct Feature {
       case ok
       case reset
     }
+  }
+
+  @ObservableState
+  struct State: Equatable {
+    var okTapped = false
+    @Presents var destination: Destination.State?
+  }
+
+  enum Action {
+    case didTapPresentAlert
+    case destination(PresentationAction<Destination.Action>)
   }
 
   var body: some ReducerOf<Self> {
@@ -72,6 +72,8 @@ struct Feature {
     .ifLet(\.$destination, action: \.destination)
   }
 }
+
+extension Feature.Destination.State: Equatable {}
 
 struct ContentView: View {
   @Bindable var store: StoreOf<Feature>
